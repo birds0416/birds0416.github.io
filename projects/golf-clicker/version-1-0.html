@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golf Clicker 1.0 — Initial Launch - Hojung Lim</title>
+    <link rel="stylesheet" href="golf-clicker.css">
+</head>
+<body>
+    <div class="container">
+        <a href="../golf-clicker.html" class="back-link">← Back to Golf Clicker (current version)</a>
+
+        <div class="title-row">
+            <img src="../../images/GolfClicker_appicon.png" alt="Golf Clicker app icon" class="app-icon">
+            <h1>Golf Clicker 1.0 — Initial Launch</h1>
+        </div>
+        <p class="authors">Hojung Lim &nbsp;·&nbsp; October 2026 &nbsp;·&nbsp; First App Store release &nbsp;·&nbsp; Swift, SwiftUI, SwiftData, WatchConnectivity, ActivityKit</p>
+
+        <nav class="version-nav" aria-label="Golf Clicker versions">
+            <a class="version-pill" href="../golf-clicker.html">1.2 · Current</a>
+            <a class="version-pill" href="version-1-1.html">1.1 · Apple Watch Experience</a>
+            <a class="version-pill current" href="version-1-0.html" aria-current="page">1.0 · Initial Launch</a>
+        </nav>
+
+        <div class="version-banner">
+            This page describes Golf Clicker as it first shipped. Several behaviors described here changed in later
+            versions. See <a href="version-1-1.html">1.1</a> and the <a href="../golf-clicker.html">current version</a>.
+        </div>
+
+        <div class="project-section">
+            <h2>Why I Built It</h2>
+            <div class="highlight-box">
+                <strong>Count every stroke. Nothing else.</strong> Golf apps track GPS, shots and handicaps, but on
+                the course I mostly wanted one number: how many strokes on this hole. Golf Clicker 1.0 was a
+                deliberately minimal, fully offline stroke counter for iPhone and Apple Watch. You count from your
+                wrist while the phone stays in your pocket, or while another golf app such as 18Birdies is open on
+                the phone. No account, network, backend or iCloud.
+            </div>
+            <p class="project-description">Goals for the first release:</p>
+            <ul>
+                <li>Launch publicly on the App Store, completely free.</li>
+                <li>Validate the core stroke-counting experience on real rounds.</li>
+                <li>Validate that iPhone ↔ Apple Watch sync survives real course conditions.</li>
+                <li>Build an initial group of users to learn from.</li>
+            </ul>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-value">18</div>
+                    <div class="metric-label">Holes per round, with Front 9 / Back 9 / total subtotals</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">3</div>
+                    <div class="metric-label">Targets: iPhone app, Apple Watch app, Live Activity widget extension</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">20</div>
+                    <div class="metric-label">XCTest unit tests covering the round store and sync idempotency</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">0</div>
+                    <div class="metric-label">Network calls; all data stays on the device</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-section">
+            <h2>Screenshots (1.0)</h2>
+            <h3>iPhone</h3>
+            <div class="screen-gallery phone-gallery">
+                <figure>
+                    <img src="../../images/GolfClicker_main_screen.png" alt="Golf Clicker 1.0 home screen with current round and round history">
+                    <figcaption>Home</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../images/GolfClicker_round_screen.png" alt="1.0 active round screen with hole, par selector, stroke counter and controls">
+                    <figcaption>Active round</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../images/GolfClicker_roundhistory_screen.png" alt="1.0 Round History screen with no completed rounds">
+                    <figcaption>Round History</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../images/GolfClicker_scorecard_screen.png" alt="1.0 scorecard showing Front 9 and hole scores">
+                    <figcaption>Scorecard</figcaption>
+                </figure>
+            </div>
+
+            <h3>Apple Watch</h3>
+            <div class="screen-gallery watch-gallery">
+                <figure>
+                    <img src="../../images/GolfClicker_watch_strokes_hole1.png" alt="1.0 Apple Watch stroke counter on hole 1">
+                    <figcaption>Hole 1</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../images/GolfClicker_watch_strokes_hole2.png" alt="1.0 Apple Watch stroke counter on hole 2">
+                    <figcaption>Hole 2</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../images/GolfClicker_watch_hole_complete.png" alt="1.0 Apple Watch hole-complete screen with Sync now button">
+                    <figcaption>Hole complete</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="project-section">
+            <h2>Features in 1.0</h2>
+
+            <h3>Home</h3>
+            <div class="project-description">
+                <p>Start New Round, Round History, and a "Resume Current Round" card with a circular 18-hole progress ring and "Started 1:05 PM · Thru 7 · +2". Starting a new round while one is active asks whether to resume or replace; the replaced round is still saved to history.</p>
+            </div>
+
+            <h3>Active round</h3>
+            <div class="project-description">
+                <p>Big hole number; Thru / Score / Total pills; a Par 3 / 4 / 5 selector; and a large circular stroke button with haptics. The button stayed disabled with "SELECT PAR" until par was chosen. A live "2 over par" line sat with Undo and Finish Hole. A round could only be finished after all 18 holes.</p>
+            </div>
+
+            <h3>Scorecard and history</h3>
+            <div class="project-description">
+                <p>Front 9 / Back 9 sections with Out/In subtotals and a total row, color-coded +/- badges, and an edit sheet to fix a completed hole's par or strokes. Round History listed completed rounds newest first with date, holes played, duration, total strokes and +/- par, with swipe to delete.</p>
+            </div>
+
+            <h3>Apple Watch</h3>
+            <div class="project-description">
+                <p>The same big-button counter with Undo and Finish Hole. After finishing a hole the watch showed "Hole 5 complete — Set up Hole 6 on your iPhone" until par was picked on the phone. It kept counting when the phone was unreachable and offered a "Sync now" button.</p>
+            </div>
+
+            <h3>Live Activity / Dynamic Island</h3>
+            <div class="project-description">
+                <p>Lock Screen banner and Dynamic Island views with the current hole, par, strokes and "Thru n · total · +/-", updated after every change, including watch taps while the iPhone app is in the background.</p>
+            </div>
+        </div>
+
+        <div class="project-section">
+            <h2>Architecture (1.0)</h2>
+            <div class="pipeline-block">Watch tap ──► WatchEvent (UUID, absolute count) ──► transferUserInfo + sendMessage
+          ──► iPhone: dedupe by id ──► RoundStore (atomic save) ──► RoundSnapshot ──► Watch + Live Activity</div>
+            <ul>
+                <li><code>RoundStore</code> is the single entry point for every mutation; each change is saved immediately and rolled back on failure.</li>
+                <li>The watch sends <strong>absolute stroke counts</strong>, not <code>+1</code> deltas, so a duplicated or replayed event cannot double-count. Duplicate event IDs are ignored.</li>
+                <li>A stale watch event was detected by comparing its timestamp with the phone's last edit on the same hole.</li>
+                <li>After any event, even a rejected one, the phone re-publishes its snapshot so the watch converges back to the phone's state.</li>
+            </ul>
+        </div>
+
+        <div class="project-section">
+            <h2>What We Learned After Launch</h2>
+            <p class="project-description">Using 1.0 on real rounds, testing more watch sizes, and listening to golfers surfaced these issues. Each one became part of a later update.</p>
+            <ul class="change-list">
+                <li>
+                    <span class="label fix">Watch</span><strong>Controls clipped on small watches.</strong>
+                    On 41 mm cases (Series 7 class) the Undo / Finish row fell below the bottom edge, because controls were sized from the shorter screen side only.
+                    <span class="why">Fixed in <a href="version-1-1.html">1.1</a>: the counter is laid out from the safe-area height and width.</span>
+                </li>
+                <li>
+                    <span class="label fix">Watch</span><strong>Slow to get back to the counter.</strong>
+                    Golfers check distances in 18Birdies, then return to Golf Clicker. Without a complication or widget that took several steps every hole.
+                    <span class="why">Fixed in <a href="version-1-1.html">1.1</a>: watch-face complication, Smart Stack widget and a deep link straight to the counter.</span>
+                </li>
+                <li>
+                    <span class="label fix">Sync</span><strong>Conflicts were judged by two different clocks.</strong>
+                    Staleness compared a watch timestamp with an iPhone timestamp, and every wrist raise asked the phone for a snapshot the phone was already sending.
+                    <span class="why">Fixed in <a href="version-1-1.html">1.1</a>: revision-based conflict detection and snapshots carried in message replies.</span>
+                </li>
+                <li>
+                    <span class="label feedback">Golfer feedback</span><strong>Par had to be chosen before counting.</strong>
+                    Many golfers don't know or care about par for every hole.
+                    <span class="why">Addressed in <a href="../golf-clicker.html">1.2</a>: par is optional everywhere.</span>
+                </li>
+                <li>
+                    <span class="label feedback">Golfer feedback</span><strong>Many rounds are only 9 holes.</strong>
+                    A round could only be finished after hole 18.
+                    <span class="why">Addressed in <a href="../golf-clicker.html">1.2</a>: Finish Round at any hole.</span>
+                </li>
+                <li>
+                    <span class="label feedback">Golfer feedback</span><strong>Golfers sometimes skip a hole.</strong>
+                    There was no way to mark a hole as not played.
+                    <span class="why">Addressed in <a href="../golf-clicker.html">1.2</a>: Pass Hole on iPhone and Apple Watch.</span>
+                </li>
+                <li>
+                    <span class="label fix">Reliability</span><strong>Storage errors crashed the app, and early-ended rounds were ambiguous.</strong>
+                    If the on-device database could not open, the app stopped. Replacing a round mid-hole left that hole marked "in progress" inside a finished round.
+                    <span class="why">Fixed in <a href="../golf-clicker.html">1.2</a>: a recovery screen, a versioned data model, and an explicit "Incomplete" hole state.</span>
+                </li>
+            </ul>
+        </div>
+
+        <footer class="page-footer">
+            <a href="../golf-clicker.html">Current version (1.2)</a>
+            <a href="version-1-1.html">Next: 1.1 Apple Watch Experience →</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="../../index.html">Home</a>
+        </footer>
+    </div>
+</body>
+</html>

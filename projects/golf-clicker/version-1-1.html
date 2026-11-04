@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golf Clicker 1.1 — Apple Watch Experience - Hojung Lim</title>
+    <link rel="stylesheet" href="golf-clicker.css">
+</head>
+<body>
+    <div class="container">
+        <a href="../golf-clicker.html" class="back-link">← Back to Golf Clicker (current version)</a>
+
+        <div class="title-row">
+            <img src="../../images/GolfClicker_appicon.png" alt="Golf Clicker app icon" class="app-icon">
+            <h1>Golf Clicker 1.1 — Apple Watch Experience</h1>
+        </div>
+        <p class="authors">Hojung Lim &nbsp;·&nbsp; November 2026 &nbsp;·&nbsp; Free update &nbsp;·&nbsp; WidgetKit, App Groups, WatchConnectivity</p>
+
+        <nav class="version-nav" aria-label="Golf Clicker versions">
+            <a class="version-pill" href="../golf-clicker.html">1.2 · Current</a>
+            <a class="version-pill current" href="version-1-1.html" aria-current="page">1.1 · Apple Watch Experience</a>
+            <a class="version-pill" href="version-1-0.html">1.0 · Initial Launch</a>
+        </nav>
+
+        <div class="version-banner">
+            This page describes the 1.1 update. Round and watch behavior changed again in
+            <a href="../golf-clicker.html">1.2</a>.
+        </div>
+
+        <div class="project-section">
+            <h2>Why This Update</h2>
+            <div class="highlight-box">
+                On the course, the watch is where Golf Clicker is used most, and it shares the wrist with other golf
+                apps. 1.1 focused entirely on the Apple Watch: getting back to the counter faster, fitting every case
+                size, and making sync more trustworthy. Stroke counting itself did not change, and the update stayed
+                completely free.
+            </div>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-value">2</div>
+                    <div class="metric-label">New watch widgets: complication and Smart Stack card</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">40–49 mm</div>
+                    <div class="metric-label">Watch sizes checked: 40, 42, 46 and 49 mm</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">34</div>
+                    <div class="metric-label">Unit tests (20 → 34)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">4</div>
+                    <div class="metric-label">Targets: iPhone, Watch, Live Activity extension, new watch widget extension</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-section">
+            <h2>What Changed and Why</h2>
+            <ul class="change-list">
+                <li>
+                    <span class="label new">New</span><strong>Watch-face complication.</strong>
+                    Circular, corner and inline styles. Shows a golfer symbol when idle and "H7 · 3" while counting; tapping it opens the live counter.
+                    <span class="why">Why: golfers switch to 18Birdies for distances every hole; one tap on the watch face brings them back.</span>
+                </li>
+                <li>
+                    <span class="label new">New</span><strong>Smart Stack widget.</strong>
+                    Hole and par, the stroke count, and "Thru 6 · +2". While a round is active it tells watchOS it is relevant for six hours after the last change, so it ranks near the top of the stack.
+                    <span class="why">Why: a second fast way back that needs no complication slot.</span>
+                </li>
+                <li>
+                    <span class="label fix">Fix</span><strong>Layout for every case size.</strong>
+                    The counter now budgets height for the title and the 44 pt Undo / Finish buttons first, and the stroke button takes what is left. Status screens scroll instead of clipping.
+                    <span class="why">Why: on 41 mm watches the 1.0 controls fell below the screen edge.</span>
+                </li>
+                <li>
+                    <span class="label fix">Fix</span><strong>Sync decides conflicts by revision, not by clocks.</strong>
+                    Each watch event carries the snapshot revision it was based on, so the phone can reject a tap made without seeing a newer phone edit. The phone answers each message with the fresh snapshot in its reply, delivering and acknowledging in one round trip.
+                    <span class="why">Why: comparing two devices' clocks is unreliable, and an extra round trip on every wrist raise was wasted work.</span>
+                </li>
+                <li>
+                    <span class="label fix">Fix</span><strong>Less work on wrist raise.</strong>
+                    The watch re-reads stored state and only asks the phone if nothing arrives within 1.5 s. Widgets reload only when a displayed value changes, and animations are skipped while the wrist is down.
+                    <span class="why">Why: battery. These reductions were made by inspection; battery use was not measured for this release.</span>
+                </li>
+                <li>
+                    <span class="label new">New</span><strong>Watch app icon from the original artwork.</strong>
+                    The green ball-and-flag disc was extended to fill the watch's circular mask without a dark ring.
+                </li>
+            </ul>
+        </div>
+
+        <div class="project-section">
+            <h2>Screenshots (1.1, simulator)</h2>
+            <div class="screen-gallery watch-gallery four">
+                <figure>
+                    <img src="../../images/GolfClicker_v11_watch_40mm_counting.png" alt="1.1 watch counter on a 40 mm case">
+                    <figcaption>Counter, 40 mm</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../images/GolfClicker_v11_watch_49mm_counting.png" alt="1.1 watch counter on a 49 mm case">
+                    <figcaption>Counter, 49 mm</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../images/GolfClicker_v11_watch_40mm_waiting_for_par.png" alt="1.1 watch waiting for par to be set on iPhone">
+                    <figcaption>Waiting for par</figcaption>
+                </figure>
+                <figure>
+                    <img src="../../images/GolfClicker_v11_watch_40mm_round_complete.png" alt="1.1 watch round complete screen">
+                    <figcaption>Round complete</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="project-section">
+            <h2>Engineering Notes</h2>
+            <ul>
+                <li>A new watchOS WidgetKit extension shares round state with the watch app through an App Group. One mapping turns the iPhone snapshot plus local taps into display state, and the watch screen, complication and Smart Stack all use it, so they cannot disagree.</li>
+                <li>Widget timelines are single-entry and never refresh on their own. The app reloads them only when what they show changes, at most once per second of tapping.</li>
+                <li>watchOS does not let an app keep itself in front of another app. For long rounds, Settings ▸ General ▸ Return to Clock ▸ Golf Clicker ▸ "After 1 hour" makes a wrist raise return to Golf Clicker.</li>
+            </ul>
+        </div>
+
+        <div class="project-section">
+            <h2>Known Limitations in 1.1</h2>
+            <ul class="change-list">
+                <li>
+                    <span class="label limit">Limit</span><strong>The watch still waited for par.</strong>
+                    After finishing a hole, the watch showed "Set up Hole 8 on your iPhone" until par was picked on the phone.
+                    <span class="why">Removed in <a href="../golf-clicker.html">1.2</a>, where par became optional.</span>
+                </li>
+                <li>
+                    <span class="label limit">Limit</span><strong>Rounds still had to reach hole 18, and holes could not be skipped.</strong>
+                    <span class="why">Addressed in <a href="../golf-clicker.html">1.2</a> from golfer feedback.</span>
+                </li>
+                <li>
+                    <span class="label limit">Limit</span><strong>Verification gaps.</strong>
+                    Complication and Smart Stack rendering were verified in the simulator and by unit tests; battery impact was not measured.
+                </li>
+            </ul>
+        </div>
+
+        <footer class="page-footer">
+            <a href="version-1-0.html">← Previous: 1.0 Initial Launch</a>
+            <a href="../golf-clicker.html">Next: 1.2 (current) →</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="../../index.html">Home</a>
+        </footer>
+    </div>
+</body>
+</html>
