@@ -545,3 +545,53 @@ ul li, ol li {
 .page-footer a:hover {
     text-decoration: underline;
 }
+
+/* ---- App Store link (current-version page) ---- */
+
+.store-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px 14px;
+    margin: -8px 0 24px;
+}
+
+.live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.88em;
+    color: #555;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2ea043;
+    box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.18);
+}
+
+.app-store-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.92em;
+    font-weight: 600;
+}
+
+.app-store-button:hover {
+    background: #333;
+}
+
+@media (max-width: 768px) {
+    .store-row {
+        justify-content: flex-start;
+    }
+}
