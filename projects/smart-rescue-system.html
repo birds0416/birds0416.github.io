@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How I built the robot-side software for a smart rescue robot: pose-based fall detection, depth-based distance, ROS 2 and Nav2 integration, and a digital-twin data pipeline.">
     <title>Smart Rescue System - Hojung Lim</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -115,6 +116,133 @@
             transition: background-color 0.3s;
         }
         .pdf-link:hover { background-color: #e0e0e0; text-decoration: underline; }
+
+        /* Case-study additions */
+        .project-image, .project-image-half { height: auto; }
+        .container { overflow-wrap: break-word; }
+        .image-row { align-items: flex-start; }
+        .image-row > * { min-width: 0; }
+        .project-description ul, .project-description ol { padding-left: 22px; margin-bottom: 10px; }
+        .project-description li { margin-bottom: 8px; }
+        a.text-link { color: #0366d6; }
+        a:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 3px solid #0366d6; outline-offset: 2px; }
+
+        figure { margin-bottom: 24px; }
+        figure .project-image, figure .project-image-half { width: 100%; margin-bottom: 8px; }
+        .image-row figure { width: 50%; margin-bottom: 0; }
+        figcaption { font-size: 0.88em; color: #666; }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 0.92em;
+            color: #333;
+            overflow-wrap: anywhere;
+        }
+
+        .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+        .card {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 18px 20px;
+            color: #555;
+            font-size: 0.95em;
+        }
+        .card h3 { margin-top: 0; font-size: 1.05em; color: #333; }
+        .card ul { padding-left: 20px; }
+        .card li { margin-bottom: 6px; }
+
+        .card-wide { grid-column: 1 / -1; }
+
+        .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+        caption { text-align: left; color: #666; font-size: 0.95em; padding-bottom: 8px; }
+        thead th { background-color: #0366d6; color: white; padding: 10px 14px; text-align: left; }
+        tbody th, td { padding: 9px 14px; border-bottom: 1px solid #e0e0e0; color: #555; vertical-align: top; }
+        tbody th { color: #333; font-weight: 600; text-align: left; }
+        tbody th code { overflow-wrap: normal; white-space: nowrap; }
+        tbody tr:nth-child(even) > * { background-color: #f8f9fa; }
+
+        details { border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 18px; margin-bottom: 20px; }
+        summary { cursor: pointer; color: #0366d6; font-weight: 600; }
+        details[open] summary { margin-bottom: 12px; }
+        details .table-wrap { margin-bottom: 4px; }
+
+        /* Diagrams: ordered lists laid out as boxes and arrows */
+        .diagram { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; }
+        .diagram figcaption { margin-top: 14px; }
+        .lane + .lane { margin-top: 20px; padding-top: 18px; border-top: 1px dashed #ccc; }
+        .lane-title { font-weight: 600; color: #333; font-size: 0.95em; margin-bottom: 10px; }
+        .flow { list-style: none; display: flex; align-items: stretch; }
+        .flow li {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            background: white;
+            border: 1px solid #0366d6;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 0.84em;
+            line-height: 1.45;
+            color: #555;
+        }
+        .flow li + li { margin-left: 26px; }
+        .flow li + li::before {
+            content: "→";
+            position: absolute;
+            left: -23px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0366d6;
+            font-size: 1.3em;
+            line-height: 1;
+        }
+        .flow strong { display: block; color: #333; }
+        .flow li.ext { border: 1px dashed #888; background: #f3f3f3; }
+        .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.85em; color: #555; margin-bottom: 16px; }
+        .legend span::before {
+            content: "";
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 1px solid #0366d6;
+            border-radius: 3px;
+            background: white;
+            margin-right: 7px;
+            vertical-align: -2px;
+        }
+        .legend .ext::before { border: 1px dashed #888; background: #f3f3f3; }
+
+        /* Geometry section: diagram beside its explanation */
+        .geo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-bottom: 10px; }
+        .geo > * { min-width: 0; }
+        .geo svg { display: block; width: 100%; height: auto; }
+
+        @media (max-width: 768px) {
+            .geo { grid-template-columns: 1fr; gap: 0; }
+            .geo svg { font-size: 16px; }
+            td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }
+            body { padding: 20px 10px; }
+            .container { padding: 24px 18px; }
+            h1 { font-size: 1.6em; }
+            h2 { font-size: 1.35em; }
+            .image-row figure { width: 100%; }
+            .card-grid { grid-template-columns: 1fr; }
+            .diagram { padding: 16px; }
+            .flow { flex-direction: column; }
+            .flow li + li { margin-left: 0; margin-top: 28px; }
+            .flow li + li::before { content: "↓"; left: 50%; top: -24px; transform: translateX(-50%); }
+            /* Stack table rows so nothing scrolls sideways */
+            table, caption, tbody, tr, tbody th, td { display: block; }
+            thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            tr { border-bottom: 1px solid #e0e0e0; padding: 10px 0; }
+            tbody th, td { border-bottom: 0; padding: 2px 10px; }
+            tbody tr:nth-child(even) { background-color: #f8f9fa; }
+            details { padding: 12px 14px; }
+        }
     </style>
 </head>
 <body>
@@ -126,6 +254,11 @@
 
         <div class="tag-list">
             <span class="tag">Mobile Robotics</span>
+            <span class="tag">ROS 2</span>
+            <span class="tag">Nav2</span>
+            <span class="tag">YOLOv8-Pose</span>
+            <span class="tag">RGB-D</span>
+            <span class="tag">MQTT</span>
             <span class="tag">LiDAR SLAM</span>
             <span class="tag">Human Pose Detection</span>
             <span class="tag">Digital Twin</span>
@@ -137,40 +270,588 @@
         <!-- Overview -->
         <div class="project-section">
             <h2>Project Overview</h2>
-            <div class="image-row">
-                <img src="../images/CORNERS_thumbnail.png" alt="CORNERS System Overview" class="project-image-half">
-                <img src="../images/CORNERS_rescue_demo.jpg" alt="Rescue Demo" class="project-image-half">
-            </div>
             <div class="highlight-box">
                 A South Korean government-funded R&amp;D initiative aimed at developing and demonstrating
                 disaster awareness, prediction, and response technologies to ensure rapid evacuation and
                 user safety in deep underground facilities — such as GTX complex stations and long tunnels
                 under high-risk emergency scenarios including fire, earthquakes, and flooding.
             </div>
+            <div class="project-description">
+                <p>
+                    Within that program, our team developed a mobile robot prototype that looks for people who may
+                    have fallen, estimates how far away they are, and reports its own position and what it sees to
+                    a Unity digital twin. This page covers the robot software, which I implemented, and a related detection concept I explored with the team.
+                </p>
+            </div>
+            <div class="image-row">
+                <figure>
+                    <img src="../images/CORNERS_thumbnail.png" alt="White and black four-wheeled LIMO robot with a robotic arm holding a red block" class="project-image-half" width="981" height="862">
+                    <figcaption>A LIMO mobile manipulator, shown as an illustration for the wider project. It is not the robot in the corridor demonstration.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/CORNERS_rescue_demo.jpg" alt="Small green mecanum-wheeled robot carrying a round LiDAR, an Orbbec depth camera, onboard electronics and a display" class="project-image-half" width="6048" height="5482">
+                    <figcaption>The prototype robot. The camera on the front supplies the RGB and depth images my perception node uses; the LiDAR above it serves mapping and navigation.</figcaption>
+                </figure>
+            </div>
         </div>
 
-        <!-- Team Collaboration -->
+        <!-- Role -->
         <div class="project-section">
-            <h2>Team Collaboration — Localization &amp; Digital Twin Synchronization</h2>
-            <div class="image-row">
-                <img src="../images/CORNERS_demo_drive.png" alt="Robot driving in corridor" class="project-image-half">
-                <img src="../images/CORNERS_demo_detect.png" alt="Human detection visualization" class="project-image-half">
+            <h2>My Role</h2>
+            <div class="highlight-box">
+                <strong>I implemented the robot-side software.</strong> That includes the fall-detection logic
+                built on a pretrained pose model, depth-based person-distance estimation, the ROS 2 nodes and message
+                interfaces, the navigation integration, and the server bridge that supplied robot and person data
+                to the Unity visualization.
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Fall detection from pose output</h3>
+                    <p>I implemented the rules that turn body keypoints and bounding boxes into fall candidates, and the
+                        timing logic that turns candidates into a limited number of alerts.</p>
+                </div>
+                <div class="card">
+                    <h3>Person distance from depth</h3>
+                    <p>I combined depth readings at the detected body points into one distance per person, rejecting
+                        missing readings and outliers.</p>
+                </div>
+                <div class="card">
+                    <h3>ROS 2 interfaces and navigation</h3>
+                    <p>I defined the custom messages and integrated Nav2 so that goals can come from either
+                        the server or the robot's own onboard interface.</p>
+                </div>
+                <div class="card">
+                    <h3>Digital-twin data pipeline</h3>
+                    <p>I connected ROS 2 to MQTT in both directions: robot pose and detections go out to the
+                        visualization side, and position commands come back as navigation goals.</p>
+                </div>
+                <div class="card card-wide">
+                    <h3>Research and design exploration with the team</h3>
+                    <p>I researched relevant approaches and contributed to team discussions on using digital-twin geometry to
+                        constrain 3D pose hypotheses for man-down detection. This was a concept studied in simulation, separate from the robot software.</p>
+                </div>
+            </div>
+
+            <div class="table-wrap" role="region" aria-label="Division of responsibility" tabindex="0">
+                <table>
+                    <caption>Who was responsible for what</caption>
+                    <thead><tr><th scope="col">Area</th><th scope="col">Credit</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Robot software and robot-side data pipeline</th><td>Me</td></tr>
+                        <tr><th scope="row">Unity environment and visualization</th><td>The Unity engineer I worked with</td></tr>
+                        <tr><th scope="row">Geometry-based man-down concept and simulations</th><td>Team exploration. I contributed research and design discussion.</td></tr>
+                        <tr><th scope="row">Research program, seminar and patents</th><td>Shared outcomes of the wider project team</td></tr>
+                        <tr><th scope="row">Pose network and navigation framework</th><td>Existing work: the pretrained YOLOv8-Pose model from Ultralytics, and Nav2. I did not train or fine-tune the network.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Architecture -->
+        <div class="project-section">
+            <h2>System Architecture</h2>
+            <div class="project-description">
+                <p>
+                    The software is split into two ROS 2 workspaces. The <strong>robot workspace</strong> handles
+                    sensing, inference, navigation and the onboard interface. The <strong>server workspace</strong>
+                    translates between ROS 2 and MQTT, so the visualization side can exchange JSON with the robot
+                    without running ROS itself. Three data flows connect them.
+                </p>
+            </div>
+
+            <figure class="diagram">
+                <div class="legend">
+                    <span>Software I implemented or integrated</span>
+                    <span class="ext">External component or another engineer's work</span>
+                </div>
+                <div class="lane">
+                    <p class="lane-title">1. Perception</p>
+                    <ol class="flow">
+                        <li class="ext"><strong>RGB-D camera</strong>Color and depth images</li>
+                        <li><strong>Pose inference</strong>Pretrained YOLOv8n-Pose in my ROS 2 node</li>
+                        <li><strong>Fall and depth logic</strong>Candidate flag and distance per person</li>
+                        <li><strong>Custom messages</strong><code>DetectArray</code>, events, images</li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <p class="lane-title">2. Telemetry to the digital twin</p>
+                    <ol class="flow">
+                        <li class="ext"><strong>Localization</strong>Transforms published through TF2</li>
+                        <li><strong>Pose publisher</strong>Map-frame x, y and heading</li>
+                        <li><strong>Server bridge</strong>Merges pose and detections into MQTT JSON</li>
+                        <li class="ext"><strong>Unity</strong>Environment and visualization</li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <p class="lane-title">3. Remote navigation goals</p>
+                    <ol class="flow">
+                        <li class="ext"><strong>Position command</strong>JSON over MQTT</li>
+                        <li><strong>Server bridge</strong>Publishes a ROS 2 goal pose</li>
+                        <li><strong>Navigation node</strong>Sends the goal, handles feedback and cancellation</li>
+                        <li class="ext"><strong>Nav2</strong>Plans and drives</li>
+                    </ol>
+                </div>
+                <figcaption>Flow 2 also carries the detections produced by flow 1. The two bridge steps are separate nodes, one for each direction.</figcaption>
+            </figure>
+
+            <div class="table-wrap" role="region" aria-label="Package responsibilities" tabindex="0">
+                <table>
+                    <caption>Main packages</caption>
+                    <thead><tr><th scope="col">Package</th><th scope="col">Runs on</th><th scope="col">Responsibility</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row"><code>demorobot_posedetect</code></th><td>Robot</td><td>Pose inference, fall logic, distance estimation, alerts and approach commands</td></tr>
+                        <tr><th scope="row"><code>demorobot_msg</code></th><td>Both</td><td>Shared message definitions for detections and robot pose</td></tr>
+                        <tr><th scope="row"><code>demorobot_nav</code></th><td>Robot</td><td>Nav2 action client, goal intake, cancellation and result reporting</td></tr>
+                        <tr><th scope="row"><code>demorobot_logger</code></th><td>Robot</td><td>TF2 lookup and map-frame pose publishing, plus run logs</td></tr>
+                        <tr><th scope="row"><code>demorobot_gui</code></th><td>Robot</td><td>Onboard interface with preset destinations and cancel</td></tr>
+                        <tr><th scope="row"><code>demorobot_msgserver</code></th><td>Server</td><td>ROS 2 to MQTT telemetry, and MQTT to ROS 2 goals</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Perception -->
+        <div class="project-section">
+            <h2>Perception — From Camera Frame to Fall Alert</h2>
+
+            <figure>
+                <img src="../images/CORNERS_demo_detect.png" alt="Robot desktop: a camera window shows a person sitting on a corridor floor with legs extended, outlined in red and labeled FALL with 2.539m; a second window shows the depth image" class="project-image" width="1575" height="886" loading="lazy">
+                <figcaption>
+                    A development run of the detector. Left: colored dots mark the model's keypoints, and the red box, the
+                    “FALL” label and the 2.539 m distance are drawn by my postprocessing. Right: the depth image. This is one
+                    staged frame, not an accuracy measurement.
+                </figcaption>
+            </figure>
+
+            <figure class="diagram">
+                <ol class="flow">
+                    <li><strong>1. Ingest</strong>ROS images converted with CvBridge</li>
+                    <li><strong>2. Infer</strong>Person boxes and 17 keypoints</li>
+                    <li><strong>3. Classify</strong>Box shape and body-height rules</li>
+                    <li><strong>4. Measure</strong>Depth at body points</li>
+                    <li><strong>5. Publish</strong>Detections, images, alerts</li>
+                </ol>
+                <figcaption>Processing steps for each camera frame. Steps 3 to 5 are my application logic on top of the pretrained model.</figcaption>
+            </figure>
+
+            <h3>The model, and what I added</h3>
+            <div class="project-description">
+                <p>
+                    The node runs <strong>YOLOv8n-Pose</strong>, the nano version of Ultralytics' pose-estimation
+                    model, through its Python API and PyTorch. It uses CUDA when available and falls back to the CPU.
+                    The <a class="text-link" href="https://docs.ultralytics.com/models/yolov8/">upstream checkpoint</a> is pretrained on
+                    <a class="text-link" href="https://docs.ultralytics.com/datasets/pose/coco/">COCO human keypoints</a> and returns a bounding box
+                    and 17 two-dimensional body points for each person.
+                </p>
+                <p>
+                    The model has no concept of a fall. I implemented that decision as rules applied to its output, not as a
+                    second trained classifier. The model's confidence score only says how likely it is that a person is
+                    present, so I use it to discard weak detections and never as a fall probability.
+                </p>
+            </div>
+
+            <h3>Marking a fall candidate</h3>
+            <div class="project-description">
+                <p>After discarding detections below 0.60 confidence, the node marks a person as a fall candidate only when both of these are true:</p>
+                <ul>
+                    <li><strong>The body is wide relative to its height.</strong> The bounding box's width-to-height ratio is above 0.65.</li>
+                    <li><strong>The upper and lower body are close together vertically.</strong> The node takes the first available upper-body point,
+                        starting from the nose, and the first available lower-body point, starting from the ankles. The upper
+                        point must be less than 250 pixels above the lower one.</li>
+                </ul>
+                <p>Falling back through the list of body points lets the check run when the face or feet are hidden.</p>
+            </div>
+
+            <h3>From candidates to alerts</h3>
+            <div class="project-description">
+                <p>
+                    A single frame can be wrong, so one candidate does not raise an alert. The node keeps a 50-frame
+                    history, requires a majority of those frames to contain a candidate, and then applies a persistence timer.
+                    Repeat and cooldown timers stop a continuing event from flooding the operator. The history describes the whole
+                    scene; it does not track individual people.
+                </p>
+            </div>
+            <details>
+                <summary>Alert settings</summary>
+                <div class="table-wrap" role="region" aria-label="Alert settings" tabindex="0">
+                    <table>
+                        <caption>Configured values, not measured response times</caption>
+                        <thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Purpose</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Frame history</th><td>50 frames, more than half with a candidate</td><td>Ignore brief misdetections</td></tr>
+                            <tr><th scope="row">Persistence</th><td>1.5 s</td><td>Require the condition to last</td></tr>
+                            <tr><th scope="row">Notifications per event</th><td>3</td><td>Limit repeated alerts</td></tr>
+                            <tr><th scope="row">Repeat interval</th><td>10 s</td><td>Space out the repeats</td></tr>
+                            <tr><th scope="row">Cooldown</th><td>60 s</td><td>Pause before a new event cycle</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+
+            <h3>Estimating distance</h3>
+            <div class="project-description">
+                <p>
+                    Reading depth at one pixel is fragile: the sensor may return nothing there, or the pixel may fall on the
+                    background beside the person. I sample depth at the predicted keypoints instead and combine the results:
+                </p>
+                <ol>
+                    <li>Read the depth image at each keypoint's pixel position.</li>
+                    <li>Discard zero values, which mean no reading, and convert millimeters to meters.</li>
+                    <li>Remove outliers that lie more than 1.5 times the interquartile range beyond the quartiles.</li>
+                    <li>Average what remains into one distance for that person.</li>
+                </ol>
+                <p>The result is a camera-to-person range, not a three-dimensional position.</p>
+            </div>
+
+            <h3>Approaching a person</h3>
+            <div class="project-description">
+                <p>
+                    In the main version of the node, I also implemented a reactive approach. It picks the nearest fall
+                    candidate, turns to bring that person toward the center of the image, drives forward, and commands zero forward speed once
+                    the estimated distance is under 1.5 m. A second version leaves the approach out but still sends stop
+                    commands when it sees a person.
+                </p>
+                <p>
+                    The approach reacts to per-frame candidates and does not wait for a confirmed alert. It is prototype
+                    behavior, separate from Nav2's planned navigation, and was not validated as obstacle-aware rescue driving.
+                </p>
+            </div>
+        </div>
+
+        <!-- Integration -->
+        <div class="project-section">
+            <h2>ROS 2 Navigation and Digital-Twin Integration</h2>
+
+            <h3>Sending the robot somewhere</h3>
+            <div class="project-description">
+                <p>
+                    I integrated Nav2 through a navigation node that extends Nav2's published Python navigator example. The
+                    upstream code supplies the basic action calls. I added the parts that make it usable in this system:
+                </p>
+                <ul>
+                    <li>Goals from the server and from preset buttons on the robot's onboard interface, each on its own topic.</li>
+                    <li>Preemption, so that a new server goal cancels the one in progress.</li>
+                    <li>A cancel service for the onboard interface, and a topic that reports cancelled and failed goals.</li>
+                </ul>
+                <p>
+                    The main loop uses Nav2's <code>NavigateToPose</code> action. The node also wraps
+                    <code>FollowWaypoints</code> for multi-point routes. Path planning and LiDAR-based obstacle handling are Nav2's own.
+                </p>
+                <p>
+                    Goal-driven navigation and perception-driven approach were set up as separate launch configurations,
+                    not as one combined autonomous mode.
+                </p>
+            </div>
+
+            <h3>What the Unity side receives</h3>
+            <div class="project-description">
+                <p>
+                    My pose publisher looks up the robot's position in the map frame through TF2, converts its orientation
+                    to a heading angle, and publishes both. The server bridge combines that with the latest detections and
+                    sends them as one JSON message over MQTT, on a timer configured for 20 messages per second.
+                </p>
+            </div>
+            <div class="table-wrap" role="region" aria-label="Digital twin data contract" tabindex="0">
+                <table>
+                    <caption>The core of the data contract. Each value lives in a different coordinate space.</caption>
+                    <thead><tr><th scope="col">Data</th><th scope="col">Space</th><th scope="col">What it means</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Robot position and heading</th><td>Map, meters and radians</td><td>Where the robot is in the corridor map</td></tr>
+                        <tr><th scope="row">Person midpoint</th><td>Image, pixels</td><td>Where the person appears in the camera frame</td></tr>
+                        <tr><th scope="row">Person distance</th><td>Range from camera, meters</td><td>The filtered depth estimate</td></tr>
+                        <tr><th scope="row">Fall flag</th><td>True or false</td><td>The per-frame candidate result, not a confirmed alert</td></tr>
+                    </tbody>
+                </table>
             </div>
             <div class="project-description">
                 <p>
-                    A real-world localization and synchronization test was conducted in a company corridor.
-                    In collaboration with a Unity engineer, the corridor environment was reconstructed as a
-                    3D model in Unity and synchronized with a physical mobile robot in real time.
+                    The bridge flips the sign of the map's y value before sending it. Placing the robot and people in the
+                    Unity scene was done on the visualization side. My side did not send a finished 3D position for each person.
+                </p>
+            </div>
+
+            <details>
+                <summary>ROS 2 interfaces</summary>
+                <div class="table-wrap" role="region" aria-label="ROS 2 interfaces" tabindex="0">
+                    <table>
+                        <caption>Perception and goal topics take a robot namespace prefix where one is configured. The pose topic and the server bridge use fixed names without one.</caption>
+                        <thead><tr><th scope="col">Topic</th><th scope="col">Type</th><th scope="col">Content</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row"><code>/camera/color/image_raw</code><br><code>/camera/depth/image_raw</code></th><td><code>sensor_msgs/Image</code></td><td>Camera input</td></tr>
+                            <tr><th scope="row"><code>/pose_detect/detect_data</code></th><td><code>DetectArray</code></td><td>Keypoints, box, image midpoint, distance and fall flag per person. An ID field exists but is not filled in.</td></tr>
+                            <tr><th scope="row"><code>/pose_detect/event</code></th><td><code>std_msgs/String</code></td><td>First and repeat alert codes</td></tr>
+                            <tr><th scope="row"><code>/pose_detect/detect_img</code><br><code>/pose_detect/depth_frame</code></th><td><code>sensor_msgs/Image</code></td><td>Annotated color image and depth visualization</td></tr>
+                            <tr><th scope="row"><code>/map_base_info</code></th><td><code>CustomPose</code></td><td>Robot x, y and heading in the map frame</td></tr>
+                            <tr><th scope="row"><code>/server_msg/pose_from_server</code></th><td><code>geometry_msgs/PoseStamped</code></td><td>Remote goal position (x and y)</td></tr>
+                            <tr><th scope="row"><code>/location_pose_navigation</code></th><td><code>geometry_msgs/PoseStamped</code></td><td>Goal from the onboard interface</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </div>
+
+        <!-- Demonstration -->
+        <div class="project-section">
+            <h2>Corridor Demonstration</h2>
+            <figure>
+                <img src="../images/CORNERS_demo_drive.png" alt="Small robot in an office corridor near a standing person, with an inset Unity view showing a dark robot model and a red figure in a 3D corridor" class="project-image" width="1577" height="890" loading="lazy">
+                <figcaption>
+                    The robot in the corridor, with the Unity view inset at lower right. Compare the small dark robot model and
+                    the red figure in the inset with the real robot and the person beside it. I implemented the robot software and the data feed;
+                    the Unity engineer built the scene.
+                </figcaption>
+            </figure>
+            <div class="project-description">
+                <p>
+                    We ran a real-world localization and synchronization test in a company corridor. The robot first performed
+                    <strong>LiDAR SLAM-based mapping</strong> to generate a map of the space, which was used to create a corresponding 3D
+                    environment in Unity. During the test, localization data from the physical robot drove its virtual counterpart, and people
+                    detected by the robot were visualized in the same scene in real time.
+                </p>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>What it establishes</h3>
+                    <ul>
+                        <li>The robot software, the server bridge and Unity worked together on a physical robot in a real corridor.</li>
+                        <li>The robot and a nearby person were both represented in the virtual corridor.</li>
+                        <li>In a separate run, the detector labeled a person on the floor and displayed a distance.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>What it does not measure</h3>
+                    <ul>
+                        <li>Fall-detection accuracy or false-alarm rate.</li>
+                        <li>Distance, localization or synchronization error.</li>
+                        <li>Performance in smoke, darkness, crowds or a real emergency.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Limitations -->
+        <div class="project-section">
+            <h2>Robot Software: Limitations and Next Steps</h2>
+            <div class="project-description">
+                <ul>
+                    <li><strong>Scale-dependent fall rule.</strong> A fixed 250-pixel gap means different things at different distances.
+                        I would normalize it by body size or depth, then evaluate it on labeled footage.</li>
+                    <li><strong>Missing keypoints.</strong> The distance step does not yet skip body points the model failed to find, and it assumes the
+                        color and depth images line up pixel for pixel. I would add an explicit validity check and verify the alignment.</li>
+                    <li><strong>No person identity.</strong> Adding a tracker would allow alerts per person instead of per scene.</li>
+                    <li><strong>Stale detections.</strong> The bridge keeps sending the last detection after a person leaves view.
+                        Timestamps and an expiry time would fix this.</li>
+                    <li><strong>Direct approach commands.</strong> Routing the approach through Nav2 or a velocity arbiter would bring
+                        obstacle handling and a single point of control.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Geometry-based concept -->
+        <div class="project-section">
+            <h2>Geometry-Based Man-Down Detection: Concept and Simulation</h2>
+            <div class="highlight-box">
+                <strong>Collaborative technical exploration.</strong> I researched relevant approaches and contributed to
+                team discussions on using digital-twin geometry to constrain 3D pose hypotheses for man-down detection.
+                The methods below come from a team presentation. They are separate from the robot software described above.
+            </div>
+
+            <h3>The idea: use the digital twin to reason, not only to display</h3>
+            <div class="project-description">
+                <p>
+                    A joint detected in an image could lie anywhere along one line in space, called its viewing ray. One
+                    image cannot say how far along.
                 </p>
                 <p>
-                    The robot first performed <strong>LiDAR SLAM-based mapping</strong> to generate a spatial map
-                    of the corridor, which was then integrated into Unity to create a corresponding 3D environment.
-                    Using localization data, the real robot and its virtual counterpart in Unity were accurately synchronized.
+                    A digital twin can narrow this down. If it contains a virtual copy of the real CCTV camera, aligned with
+                    the scene, each 2D joint can be projected back out as a ray. The twin's floor and approximate human body
+                    proportions then limit where on the ray the joint could be.
                 </p>
+                <p>The result is a set of feasible 3D pose candidates, not the person's one true pose.</p>
+            </div>
+            <div class="geo">
+                <figure class="diagram">
+                    <svg viewBox="0 0 400 270" role="img" aria-labelledby="geo1-t geo1-d" font-family="inherit" font-size="14">
+                    <title id="geo1-t">Viewing rays, floor and distance constraint</title>
+                    <desc id="geo1-d">A virtual camera sends one ray through the foot to the floor, fixing the foot position. A second ray through the knee crosses a sphere around the foot at two points, which are the two candidate knee positions.</desc>
+                    <circle cx="170.0" cy="225.0" r="62.0" fill="#e8f4ff" fill-opacity=".6" stroke="#0366d6" stroke-dasharray="4 3"/>
+                    <line x1="10.0" y1="225.0" x2="390.0" y2="225.0" stroke="#333" stroke-width="2.5"/>
+                    <line x1="350.0" y1="40.0" x2="170.0" y2="225.0" stroke="#666" stroke-width="1.5"/>
+                    <line x1="350.0" y1="40.0" x2="59.8" y2="229.4" stroke="#666" stroke-width="1.5"/>
+                    <line x1="291.5" y1="68.0" x2="297.5" y2="104.7" stroke="#888" stroke-width="4"/>
+                    <line x1="170.0" y1="225.0" x2="160.4" y2="163.8" stroke="#0366d6" stroke-width="2"/>
+                    <line x1="170.0" y1="225.0" x2="117.8" y2="191.5" stroke="#0366d6" stroke-width="2"/>
+                    <circle cx="170.0" cy="225.0" r="5" fill="#333"/>
+                    <circle cx="160.4" cy="163.8" r="5" fill="#0366d6"/>
+                    <circle cx="117.8" cy="191.5" r="5" fill="#0366d6"/>
+                    <g transform="translate(350 40) rotate(-28)"><rect x="-4" y="-9" width="30" height="18" rx="3" fill="#333"/><rect x="-10" y="-5" width="7" height="10" fill="#333"/></g>
+                    <text x="325" y="28" text-anchor="end" fill="#333">Virtual camera</text>
+                    <text x="306" y="116" text-anchor="start" fill="#333">Image plane</text>
+                    <text x="170" y="250" text-anchor="middle" fill="#333">Foot on floor</text>
+                    <text x="146.38227475779973" y="157.75051542122543" text-anchor="end" fill="#0366d6">Candidate A</text>
+                    <text x="103.80561862940982" y="187.5373857365957" text-anchor="end" fill="#0366d6">Candidate B</text>
+                    <text x="385" y="218" text-anchor="end" fill="#333">Aligned floor</text>
+                    </svg>
+                    <figcaption>One foot fixed by the floor, and two possible knees. In 3D the dashed circle is a sphere around the foot.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/CORNERS_mandown_virtual_camera.png" alt="Simulated scene with a standing figure inside a camera's highlighted field of view, and an inset showing the figure as that camera sees it" class="project-image" width="587" height="490" loading="lazy">
+                    <figcaption>A virtual CCTV camera in the simulated scene. The green area marks its view, and the inset shows the image it sees. Illustration from the team presentation.</figcaption>
+                </figure>
+            </div>
+
+            <h3>Method 1: Could the head be this low?</h3>
+            <div class="geo">
+                <figure class="diagram">
+                    <svg viewBox="0 0 400 270" role="img" aria-labelledby="geo2-t geo2-d" font-family="inherit" font-size="14">
+                    <title id="geo2-t">Head-height feasibility check</title>
+                    <desc id="geo2-d">The head ray meets a horizontal plane at height H at point C. A sphere of radius R around C represents possible neck positions. The neck ray passes through the sphere, so a low head position is feasible.</desc>
+                    <circle cx="120.0" cy="165.0" r="46.0" fill="#e8f4ff" fill-opacity=".6" stroke="#0366d6" stroke-dasharray="4 3"/>
+                    <line x1="10.0" y1="235.0" x2="390.0" y2="235.0" stroke="#333" stroke-width="2.5"/>
+                    <line x1="10.0" y1="165.0" x2="390.0" y2="165.0" stroke="#b54708" stroke-width="1.5" stroke-dasharray="7 4"/>
+                    <line x1="350.0" y1="35.0" x2="120.0" y2="165.0" stroke="#666" stroke-width="1.5"/>
+                    <line x1="350.0" y1="35.0" x2="81.9" y2="231.0" stroke="#0366d6" stroke-width="2"/>
+                    <line x1="278.3" y1="70.2" x2="289.1" y2="85.2" stroke="#888" stroke-width="4"/>
+                    <line x1="40.0" y1="165.0" x2="40.0" y2="235.0" stroke="#333" stroke-width="1.5"/>
+                    <line x1="35.0" y1="165.0" x2="45.0" y2="165.0" stroke="#333" stroke-width="1.5"/>
+                    <line x1="120.0" y1="165.0" x2="83.2" y2="137.4" stroke="#0366d6" stroke-width="1.5"/>
+                    <circle cx="120.0" cy="165.0" r="5" fill="#333"/>
+                    <circle cx="165.8" cy="169.7" r="5" fill="#0366d6"/>
+                    <circle cx="110.6" cy="210.0" r="5" fill="#0366d6"/>
+                    <g transform="translate(350 35) rotate(-28)"><rect x="-4" y="-9" width="30" height="18" rx="3" fill="#333"/><rect x="-10" y="-5" width="7" height="10" fill="#333"/></g>
+                    <text x="30" y="205" text-anchor="end" fill="#333">H</text>
+                    <text x="385" y="184" text-anchor="end" fill="#b54708">Plane at height H</text>
+                    <text x="122" y="153" text-anchor="middle" fill="#333">C</text>
+                    <text x="94" y="159" text-anchor="middle" fill="#0366d6">R</text>
+                    <text x="205" y="95" text-anchor="middle" fill="#333">Head ray</text>
+                    <text x="258" y="122" text-anchor="start" fill="#0366d6">Neck ray</text>
+                    <text x="325" y="24" text-anchor="end" fill="#333">Virtual camera</text>
+                    <text x="385" y="256" text-anchor="end" fill="#333">Aligned floor</text>
+                    </svg>
+                    <figcaption>The neck ray passes through the sphere, so a head at height H is geometrically possible.</figcaption>
+                </figure>
+                <div class="project-description">
+                    <p>This proposed heuristic tests a single hypothesis: that the head is at a chosen low height.</p>
+                    <ol>
+                        <li>Choose a head-height threshold H above the floor.</li>
+                        <li>Construct a horizontal plane at that height.</li>
+                        <li>Find point C, where the head's viewing ray meets the plane.</li>
+                        <li>Draw a sphere around C with radius R, the largest plausible head-to-neck distance.</li>
+                        <li>Check whether the neck's viewing ray reaches that sphere.</li>
+                    </ol>
+                    <p>If it does, a low head is possible. That alone does not prove that the person has fallen.</p>
+                </div>
+            </div>
+
+            <h3>Method 2: Which whole-body poses fit the image?</h3>
+            <div class="geo">
+                <figure class="diagram">
+                    <svg viewBox="0 0 400 270" role="img" aria-labelledby="geo3-t geo3-d" font-family="inherit" font-size="14">
+                    <title id="geo3-t">Branching skeleton candidates</title>
+                    <desc id="geo3-d">Starting from the foot on the floor, each next joint has up to two candidate positions on its viewing ray. Some branches reach a head position. Others stop because no position satisfies the next length constraint.</desc>
+                    <line x1="10.0" y1="235.0" x2="390.0" y2="235.0" stroke="#333" stroke-width="2.5"/>
+                    <line x1="360.0" y1="40.0" x2="150.0" y2="235.0" stroke="#bbb" stroke-width="1"/>
+                    <line x1="360.0" y1="40.0" x2="64.2" y2="266.2" stroke="#bbb" stroke-width="1"/>
+                    <line x1="360.0" y1="40.0" x2="51.2" y2="209.7" stroke="#bbb" stroke-width="1"/>
+                    <line x1="360.0" y1="40.0" x2="41.0" y2="135.7" stroke="#bbb" stroke-width="1"/>
+                    <line x1="360.0" y1="40.0" x2="49.7" y2="96.5" stroke="#bbb" stroke-width="1"/>
+                    <line x1="150.0" y1="235.0" x2="156.6" y2="195.5" stroke="#0366d6" stroke-width="2"/>
+                    <line x1="150.0" y1="235.0" x2="110.2" y2="231.0" stroke="#b54708" stroke-width="2" stroke-dasharray="4 3"/>
+                    <line x1="156.6" y1="195.5" x2="147.9" y2="156.5" stroke="#0366d6" stroke-width="2"/>
+                    <line x1="156.6" y1="195.5" x2="128.3" y2="167.3" stroke="#b54708" stroke-width="2" stroke-dasharray="4 3"/>
+                    <line x1="147.9" y1="156.5" x2="144.7" y2="104.6" stroke="#0366d6" stroke-width="2"/>
+                    <line x1="147.9" y1="156.5" x2="122.1" y2="111.4" stroke="#0366d6" stroke-width="2"/>
+                    <line x1="144.7" y1="104.6" x2="152.7" y2="77.8" stroke="#0366d6" stroke-width="2"/>
+                    <line x1="144.7" y1="104.6" x2="127.7" y2="82.3" stroke="#0366d6" stroke-width="2"/>
+                    <line x1="122.1" y1="111.4" x2="121.9" y2="83.4" stroke="#0366d6" stroke-width="2"/>
+                    <line x1="122.1" y1="111.4" x2="112.3" y2="85.1" stroke="#0366d6" stroke-width="2"/>
+                    <circle cx="150.0" cy="235.0" r="5" fill="#333"/>
+                    <circle cx="156.6" cy="195.5" r="5" fill="#0366d6"/>
+                    <circle cx="110.2" cy="231.0" r="5" fill="white" stroke="#b54708" stroke-width="2"/>
+                    <circle cx="147.9" cy="156.5" r="5" fill="#0366d6"/>
+                    <circle cx="128.3" cy="167.3" r="5" fill="white" stroke="#b54708" stroke-width="2"/>
+                    <circle cx="144.7" cy="104.6" r="5" fill="#0366d6"/>
+                    <circle cx="122.1" cy="111.4" r="5" fill="#0366d6"/>
+                    <circle cx="152.7" cy="77.8" r="6" fill="#333"/>
+                    <circle cx="127.7" cy="82.3" r="6" fill="#333"/>
+                    <circle cx="121.9" cy="83.4" r="6" fill="#333"/>
+                    <circle cx="112.3" cy="85.1" r="6" fill="#333"/>
+                    <g transform="translate(360 40) rotate(-28)"><rect x="-4" y="-9" width="30" height="18" rx="3" fill="#333"/><rect x="-10" y="-5" width="7" height="10" fill="#333"/></g>
+                    <text x="150" y="259" text-anchor="middle" fill="#333">Foot anchor</text>
+                    <text x="335" y="28" text-anchor="end" fill="#333">Virtual camera</text>
+                    <text x="112" y="66" text-anchor="middle" fill="#333">Possible head positions</text>
+                    <text x="104" y="172" text-anchor="end" fill="#b54708">Dead end</text>
+                    <text x="385" y="228" text-anchor="end" fill="#333">Aligned floor</text>
+                    </svg>
+                    <figcaption>Each joint can split into two candidates. Branches that cannot reach the next joint are dropped. Simplified side view.</figcaption>
+                </figure>
+                <div class="project-description">
+                    <p>The second method builds candidate skeletons upward from a foot.</p>
+                    <ol>
+                        <li><strong>Anchor the foot</strong> where its viewing ray meets the floor.</li>
+                        <li><strong>Estimate segment lengths.</strong> Get a plausible lower-leg length from the knee's viewing ray, then
+                            scale the other segments using approximate body proportions.</li>
+                        <li><strong>Move joint by joint.</strong> Intersect the next joint's ray with a sphere centered on the current
+                            candidate. The sphere's radius is the segment length.</li>
+                        <li><strong>Keep up to two positions</strong> per intersection. If the ray misses the sphere, discard that branch.</li>
+                        <li><strong>Assess the results</strong> using candidate head heights and body configurations.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="project-description">
                 <p>
-                    A <strong>human pose detection algorithm</strong> running on the robot detected nearby people.
-                    When a person was detected, their position was accurately estimated and visualized in real time
-                    within the Unity 3D environment, enabling precise human-robot spatial awareness.
+                    The presentation also suggests pattern and center-of-mass checks to rule out unlikely poses.
+                    These were proposals for reducing ambiguity, not finished or validated modules.
+                </p>
+            </div>
+
+            <h3>What the simulations illustrate</h3>
+            <div class="image-row">
+                <figure>
+                    <img src="../images/CORNERS_mandown_sim_standing.png" alt="Three items side by side: a cluster of overlapping upright skeletons, one upright skeleton with feet, and a single isolated blue point" class="project-image-half" width="410" height="398" loading="lazy">
+                    <figcaption>
+                        <strong>Upright pose.</strong> Middle: the simulated person. Left: candidates traced from the right foot, which stay
+                        close together. Right: tracing from the left foot stops at its starting point. Simulation illustration from the team presentation.
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/CORNERS_mandown_sim_lying.png" alt="One lying skeleton between two long, dense groups of overlapping candidate skeletons" class="project-image-half" width="819" height="585" loading="lazy">
+                    <figcaption>
+                        <strong>Lying pose.</strong> The single skeleton between the two groups is the simulated person. The groups above and below
+                        are reconstructed candidates, spread over many positions. Simulation illustration from the team presentation.
+                    </figcaption>
+                </figure>
+            </div>
+            <div class="project-description">
+                <p>The examples show two limits of the approach:</p>
+                <ul>
+                    <li><strong>The starting foot must be on the floor.</strong> If it is raised, its ray meets the floor in the wrong place. The error
+                        carries into later joints and can leave no valid skeleton, as in the left-foot example.</li>
+                    <li><strong>One image can fit several skeletons.</strong> This is most visible in the lying pose, where extra evidence would be
+                        needed to choose between candidates.</li>
+                </ul>
+                <p>These are illustrations in simulation. They do not measure accuracy or show real-world performance.</p>
+            </div>
+
+            <h3>How this relates to the robot software</h3>
+            <div class="table-wrap" role="region" aria-label="Robot software compared with the geometry-based concept" tabindex="0">
+                <table>
+                    <caption>Two separate approaches to the same problem</caption>
+                    <thead><tr><th scope="col">Aspect</th><th scope="col">Robot software</th><th scope="col">Geometry-based concept</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Camera</th><td data-label="Robot software">RGB-D camera on the robot</td><td data-label="Geometry concept">CCTV camera with an aligned virtual copy</td></tr>
+                        <tr><th scope="row">Source of distance</th><td data-label="Robot software">Measured depth at body points</td><td data-label="Geometry concept">Floor plane and body proportions</td></tr>
+                        <tr><th scope="row">Fall reasoning</th><td data-label="Robot software">2D box and keypoint rules, then timers</td><td data-label="Geometry concept">Feasible head heights and 3D pose candidates</td></tr>
+                        <tr><th scope="row">Status</th><td data-label="Robot software">Implemented and run on the robot</td><td data-label="Geometry concept">Explored by the team and illustrated in simulation</td></tr>
+                        <tr><th scope="row">My part</th><td data-label="Robot software">Software implementation</td><td data-label="Geometry concept">Research and design discussions</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="project-description">
+                <p>
+                    The concept also relies on a neck point, which is not one of the 17 keypoints that the standard YOLOv8-Pose model returns.
+                    Combining the two approaches would first require deciding how to obtain that point.
                 </p>
             </div>
         </div>
@@ -178,7 +859,10 @@
         <!-- Seminar -->
         <div class="project-section">
             <h2>International Seminar Presentation</h2>
-            <img src="../images/CORNERS_seminar.png" alt="International Seminar" class="project-image">
+            <figure>
+                <img src="../images/CORNERS_seminar.png" alt="Seminar slide titled Smart-system for Passenger Escape and Rescue Support, showing initial, mid and late phases of an emergency" class="project-image" width="1068" height="742" loading="lazy">
+                <figcaption>A slide on the program's wider concept, from guiding evacuation to supporting rescue. It shows the team's vision; the robot software on this page covers one part of it.</figcaption>
+            </figure>
             <div class="project-description">
                 <p>Research outcomes were presented at an international seminar, showcasing the system's
                     capabilities for disaster-aware navigation and real-time digital twin synchronization.</p>
@@ -189,13 +873,13 @@
         <div class="project-section">
             <h2>Patents</h2>
             <div class="image-row">
-                <img src="../images/CORNERS_patent_2.png" alt="Patent 2" class="project-image-half">
-                <img src="../images/CORNERS_patent_1.png" alt="Patent 1" class="project-image-half">
+                <img src="../images/CORNERS_patent_2.png" alt="Certificate for Korean patent 10-2647612" class="project-image-half" width="585" height="800" loading="lazy">
+                <img src="../images/CORNERS_patent_1.png" alt="First page of Korean patent 10-2794295" class="project-image-half" width="560" height="765" loading="lazy">
             </div>
 
             <div class="patent-card">
                 <h3>Robot for Guiding Evacuation Route for Persons in the Space in the Event of Emergency and Method for Controlling the Same</h3>
-                <p class="ko">비상 상황 발생 시 공간 내 인원에게 대피 경로를 안내하는 로봇 및 로봇 제어 방법</p>
+                <p class="ko" lang="ko">비상 상황 발생 시 공간 내 인원에게 대피 경로를 안내하는 로봇 및 로봇 제어 방법</p>
                 <div class="doc-links">
                     <a href="../documents/10-2647612_patent.pdf" target="_blank" class="pdf-link">📄 View Patent (Korean, PDF)</a>
                 </div>
@@ -203,7 +887,7 @@
 
             <div class="patent-card">
                 <h3>Smart System and Operation Method for Evacuation and Rescue Support in Case of Large Building Disaster</h3>
-                <p class="ko">대형 건축물 재난 시 대피 및 구조지원을 위한 스마트 시스템 및 스마트 시스템의 동작 방법</p>
+                <p class="ko" lang="ko">대형 건축물 재난 시 대피 및 구조지원을 위한 스마트 시스템 및 스마트 시스템의 동작 방법</p>
                 <div class="doc-links">
                     <a href="../documents/10-279429_patent.pdf" target="_blank" class="pdf-link">📄 View Patent (Korean, PDF)</a>
                 </div>
